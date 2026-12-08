@@ -1,0 +1,56 @@
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*~
+
+# ログ
+*.log
+logs/
+
+# 環境変数
+.env
+.env.*
+
+# 秘密鍵
+*.key
+*.pem
+*.p12
+serviceAccount*.json
+firebase-adminsdk*.json
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+**/build/
+**/coverage/
+**/doc/api/
+
+# Node
+**/node_modules/
+
+# Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+database-debug.log
+pubsub-debug.log
+functions/lib/
+functions-profile/lib/
+
+# 一時ファイル
+*.tmp
+*.temp
+.build/
+.history/
