@@ -4,17 +4,17 @@ import 'package:go_router/go_router.dart';
 class PptxShell extends StatelessWidget {
   const PptxShell({
     super.key,
+    required this.currentPath,
     required this.child,
   });
 
+  final String currentPath;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final currentPath = GoRouterState.of(context).uri.path;
-    final isDocumentsFlow = currentPath.startsWith('/documents') ||
-        currentPath.startsWith('/templates');
+    final isDocumentsSelected = currentPath == '/documents';
 
     return Scaffold(
       appBar: AppBar(
@@ -52,17 +52,36 @@ class PptxShell extends StatelessWidget {
                 ),
                 children: [
                   ListTile(
-                    leading: const Icon(Icons.description_outlined),
-                    title: const Text('資料作成'),
-                    selected: isDocumentsFlow,
-                    selectedTileColor: colorScheme.primaryContainer.withValues(
-                      alpha: 0.55,
+                    leading: Icon(
+                      isDocumentsSelected
+                          ? Icons.description
+                          : Icons.description_outlined,
                     ),
-                    selectedColor: colorScheme.onPrimaryContainer,
+                    title: Text(
+                      '資料作成',
+                      style: TextStyle(
+                        fontWeight: isDocumentsSelected
+                            ? FontWeight.w700
+                            : FontWeight.w500,
+                      ),
+                    ),
+                    selected: isDocumentsSelected,
+                    selectedTileColor: colorScheme.primaryContainer.withValues(
+                      alpha: 0.75,
+                    ),
+                    selectedColor: colorScheme.primary,
+                    hoverColor: colorScheme.surfaceContainerHighest.withValues(
+                      alpha: 0.5,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
+                      side: isDocumentsSelected
+                          ? BorderSide(
+                              color: colorScheme.primary.withValues(alpha: 0.4),
+                            )
+                          : BorderSide.none,
                     ),
-                    onTap: () => context.go('/documents'),
+                    onTap: () => GoRouter.of(context).go('/documents'),
                   ),
                 ],
               ),

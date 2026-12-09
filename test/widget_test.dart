@@ -30,8 +30,8 @@ void main() {
     expect(find.text('新規テンプレート登録'), findsOneWidget);
     expect(find.text('Santa企画書テンプレート（20261205B）'), findsOneWidget);
 
-    // 資料一覧へ戻る
-    await tester.tap(find.text('資料一覧へ戻る'));
+    // サイドメニュー「資料作成」クリックで資料一覧へ戻る
+    await tester.tap(find.text('資料作成'));
     await tester.pumpAndSettle();
     expect(find.text('資料一覧'), findsOneWidget);
 
@@ -49,5 +49,22 @@ void main() {
     // 資料一覧へ戻り、新規追加された資料が表示される
     expect(find.text('資料一覧'), findsOneWidget);
     expect(find.text('サンタ様_ファミリートライアルご提案書'), findsOneWidget);
+  });
+
+  testWidgets('狭い画面幅でも資料一覧テーブルがオーバーフローしない', (tester) async {
+    tester.view.physicalSize = const Size(800, 600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      CluppoPptxApp(
+        repository: MockPptxRepository(simulatedDelay: Duration.zero),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('資料一覧'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

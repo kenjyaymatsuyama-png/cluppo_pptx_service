@@ -14,7 +14,10 @@ GoRouter createPptxRouter() {
         redirect: (_, _) => '/documents',
       ),
       ShellRoute(
-        builder: (context, state, child) => PptxShell(child: child),
+        builder: (context, state, child) => PptxShell(
+          currentPath: state.uri.path,
+          child: child,
+        ),
         routes: [
           GoRoute(
             path: '/documents',
@@ -32,6 +35,7 @@ GoRouter createPptxRouter() {
       ),
     ],
     errorBuilder: (context, state) => const PptxShell(
+      currentPath: '/documents',
       child: DocumentListPage(),
     ),
   );
