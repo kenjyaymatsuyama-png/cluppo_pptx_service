@@ -56,3 +56,33 @@ AI を使う開発では、以下を必ず確認してください。
 - Cluppo派生案件用ルール
 - カリルネ用ルール
 - Firebase / Firestore / Functions / Hosting に関するプロジェクト別ルール
+
+## 起動手順（MVP UI / Flutter Web）
+
+### 前提環境
+
+- Flutter SDK（Web 有効）
+- Chrome 等のブラウザ
+
+### 依存パッケージ取得
+
+```bash
+flutter pub get
+```
+
+### ローカル起動（Flutter Web）
+
+```bash
+flutter run -d chrome
+```
+
+### 静的解析・テスト・ビルド確認
+
+```bash
+dart analyze
+flutter test
+flutter build web
+```
+
+> ※現時点（MVP）は UI のみのダミー実装です。Python PPT 生成 API・Firebase・認証とは未連携です。
+
